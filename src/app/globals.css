@@ -1,26 +1,60 @@
-@import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ---- Design tokens ---- */
+:root{
+  --ink:#19183B;     /* deep navy */
+  --linen:#F5EFE6;   /* light bg */
+  --sand:#E8DFCA;
+  --sky:#6D94C5;
+  --mist:#CBDCEB;
+  --radius:14px;
+  --maxw:60rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ---- Base ---- */
+html,body{
+  margin:0;
+  padding:0;
+  background:var(--linen);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+body{
+  font-family: var(--font-dm-sans), ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+h1,h2,h3,.font-title{ font-family: var(--font-raleway), system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+h1{ font-size:clamp(2rem,3.5vw,2.75rem); margin:0 0 .5rem; }
+h2{ font-size:clamp(1.5rem,2.5vw,2rem); margin:0 0 .75rem; }
+p{ line-height:1.6; margin:.5rem 0; }
+
+/* ---- Layout helpers ---- */
+.container{ max-width:var(--maxw); margin:0 auto; padding:0 1.25rem; }
+.section{ padding:72px 0; }
+.lead{ font-size:1.1rem; opacity:.9; }
+.grid{ display:grid; gap:1rem; }
+.grid-3{ grid-template-columns: repeat(3, minmax(0,1fr)); }
+@media (max-width: 900px){ .grid-3{ grid-template-columns:1fr; } }
+
+.btn{
+  display:inline-flex; align-items:center; gap:.5rem;
+  padding:.6rem 1rem; border-radius:12px; border:1px solid var(--mist);
+  text-decoration:none; color:var(--ink);
+}
+.btn-primary{ background:var(--sky); color:white; border-color:transparent; }
+.btn:hover{ filter:brightness(.98); }
+
+.card{
+  background:white; border:1px solid var(--mist); border-radius:16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,.06);
+  padding:1rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ---- Header & Footer ---- */
+.site-header{
+  position:sticky; top:0; backdrop-filter:saturate(180%) blur(10px);
+  background:color-mix(in oklab, var(--linen) 85%, white);
+  border-bottom:1px solid var(--mist);
 }
+.nav{ height:56px; display:flex; align-items:center; justify-content:space-between; }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+/* small footer */
+.site-footer{ border-top:1px solid var(--mist); padding:24px 0; font-size:.9rem; opacity:.8; }
